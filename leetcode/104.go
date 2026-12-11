@@ -1,27 +1,12 @@
 package leetcode
 
 func maxDepth(root *TreeNode) int {
-	if root == nil {
-		return 0
-	}
-	var bfs func(nodes []*TreeNode) []*TreeNode
-	ans := 0
-	bfs = func(nodes []*TreeNode) []*TreeNode {
-		newNodes := []*TreeNode{}
-		for _, node := range nodes {
-			if node.Left != nil {
-				newNodes = append(newNodes, node.Left)
-			}
-			if node.Right != nil {
-				newNodes = append(newNodes, node.Right)
-			}
+	var dfs func(node *TreeNode) int
+	dfs = func(node *TreeNode) int {
+		if node == nil {
+			return 0
 		}
-		return newNodes
+		return max(dfs(node.Left), dfs(node.Right)) + 1
 	}
-	nodes := []*TreeNode{root}
-	for len(nodes) > 0 {
-		nodes = bfs(nodes)
-		ans++
-	}
-	return ans
+	return dfs(root)
 }
