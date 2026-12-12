@@ -3,15 +3,16 @@ package leetcode
 import "math"
 
 func isValidBST(root *TreeNode) bool {
-	var isValid func(root *TreeNode, mi, ma int) bool
-	isValid = func(root *TreeNode, mi, ma int) bool {
-		if root == nil {
+	var dfs func(node *TreeNode, maxV, minV int) bool
+	dfs = func(node *TreeNode, maxV, minV int) bool {
+		if node == nil {
 			return true
 		}
-		if root.Val <= mi || root.Val >= ma {
+		v := node.Val
+		if v >= maxV || v <= minV {
 			return false
 		}
-		return isValid(root.Left, mi, root.Val) && isValid(root.Right, root.Val, ma)
+		return dfs(node.Left, node.Val, minV) && dfs(node.Right, maxV, node.Val)
 	}
-	return isValid(root, math.MinInt, math.MaxInt)
+	return dfs(root, math.MaxInt, math.MinInt)
 }
