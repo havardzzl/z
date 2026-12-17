@@ -11,24 +11,16 @@ func generateParenthesis(n int) []string {
 			ans = append(ans, string(slices.Clone(parts)))
 			return
 		}
-		if a == n {
-			parts = append(parts, ')')
-			dfs(a, b+1)
-			parts = parts[:len(parts)-1]
-			return
-		}
-		if b == a {
+		if a < n {
 			parts = append(parts, '(')
 			dfs(a+1, b)
 			parts = parts[:len(parts)-1]
-			return
 		}
-		parts = append(parts, '(')
-		dfs(a+1, b)
-		parts = parts[:len(parts)-1]
-		parts = append(parts, ')')
-		dfs(a, b+1)
-		parts = parts[:len(parts)-1]
+		if a > b {
+			parts = append(parts, ')')
+			dfs(a, b+1)
+			parts = parts[:len(parts)-1]
+		}
 	}
 	dfs(0, 0)
 	return ans
